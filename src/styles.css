@@ -35,7 +35,7 @@
 /* 1. Default Light Theme (Warm cream paper & burnt orange) */
 :root {
   --radius: 1rem;
-  --background: oklch(0.95 0.02 80);
+  --background: oklch(0.95 0.02 70);
   --foreground: oklch(0.32 0.06 45);
   --card: oklch(0.99 0.008 90);
   --card-foreground: oklch(0.32 0.06 45);
