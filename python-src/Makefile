@@ -24,7 +24,7 @@ DIST_DIR := dist
 DEB_ROOT := $(BUILD_DIR)/deb/$(PACKAGE_NAME)_$(VERSION)_$(ARCHITECTURE)
 
 # Default to local python virtualenv binary if present; otherwise fall back to system PATH
-FLET_BIN ?= $(if $(wildcard $(PYTHON_VENV)/bin/flet),$(PYTHON_VENV)/bin/flet,flet)
+FLET_BIN ?= $(if $(wildcard $(PYTHON_VENV_ROOT)/bin/flet),$(PYTHON_VENV_ROOT)/bin/flet,flet)
 
 .PHONY: help test run pip deb apk clean all install-pip install-apk clean-pip clean-deb clean-apk
 
