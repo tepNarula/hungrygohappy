@@ -84,7 +84,7 @@ cd python-src
 # Show all available build targets
 make help
 
-# Run all 22 unit and regression tests
+# Run all 28 unit and regression tests across 6 suites
 make test
 
 # Launch local desktop application
@@ -142,7 +142,7 @@ flet build web
 
 ## 5. Automated Test Suite
 
-All 22 unit and regression tests are organized under `python-src/test/` and run without external test runners:
+All 28 unit and regression tests are organized under `python-src/test/` and run without external test runners:
 
 ```bash
 # Run via Makefile
@@ -152,9 +152,10 @@ make test
 python3 -m unittest discover -s test -t . -v
 ```
 
-### Test Suites Breakdown (22 tests total):
+### Test Suites Breakdown (28 tests total across 6 suites):
 - **`test_models.py` (4 tests)**: Verifies schema parity with `SCHEMA.md`, nullable fields, and JSON `visit_dates` parsing.
 - **`test_resolver.py` (7 tests)**: Validates 302 shortlink redirection, Plus Code parsing, 64-bit unsigned place ID bitwise wrapping, and 60-character URL truncation.
 - **`test_filter.py` (5 tests)**: Tests case-insensitive location filtering across city, province, and postal codes.
 - **`test_visits.py` (3 tests)**: Validates visit counter increments and rolling 3-month recency calculations.
 - **`test_sync.py` (3 tests)**: Tests 3-way merge logic ensuring user-customized place names are never overwritten by upstream Google refreshes, and formula injection neutralization.
+- **`test_compat.py` (6 tests)**: Tests Flet 1.1.x / 0.x cross-version helper utilities, group-code storage keys, headless in-memory cache roundtrips, button styling, and padding.
