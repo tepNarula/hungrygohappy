@@ -1,13 +1,13 @@
 /**
  * @file src/components/RoulettePage.tsx
- * @description Main interactive Roulette view for a given restaurant list.
+ * @description Main interactive HungryGoHappy spinner view for a given restaurant list.
  * 
  * Capabilities:
  * - Hybrid storage: reads immediately from localStorage, then synchronizes two-way
  *   with the Lovable Cloud database (`fetchCloudList`, `syncWithLocal`, `subscribeList`).
  * - Pre-spin location filtering: filters restaurants by city, province, postal code,
  *   or country, updating candidate counts and providing clickable suggestion chips.
- * - Roulette spin mechanic: cycles through matching places at high speed before
+ * - Spin mechanic: cycles through matching places at high speed before
  *   landing on a random selection.
  * - Result card: displays place name, location metadata, real-time opening hours status,
  *   embedded Google Maps iframe, and navigation/action buttons.
@@ -48,7 +48,7 @@ import { computeOpenStatus, describeStatus, type OpenStatus } from "@/lib/openin
 import { getPlaceHours } from "@/lib/gmaps-resolver.functions";
 
 /**
- * Main Roulette Page Component
+ * Main HungryGoHappy Page Component
  * 
  * @param list - Unique slug or group code identifying the active restaurant list (e.g. "default", "office-lunch")
  * @param initialView - Optional initial view flag (e.g. "all" opens the places list on load)
@@ -195,11 +195,11 @@ export function RoulettePage({ list, initialView }: { list: string; initialView?
             className="mt-6 h-64 w-full rounded-2xl border shadow-md"
           />
           <div className="mt-8 flex items-center gap-4">
-            {/* Back to Roulette sits left of Let's Go! and returns to the start view. */}
+            {/* Return to spinner sits left of Let's Go! and returns to the start view. */}
             <button
               onClick={reset}
-              aria-label="Back to Roulette"
-              title="Back to Roulette"
+              aria-label="Back to spinner"
+              title="Back to spinner"
               className="flex h-15 w-15 items-center justify-center rounded-full bg-card text-foreground shadow-md"
             >
               <ArrowLeft />
@@ -221,7 +221,7 @@ export function RoulettePage({ list, initialView }: { list: string; initialView?
           </div>
         </div>
       ) : (
-        /* Pre-Spin Roulette Action View */
+        /* Pre-Spin Action View */
         <div className="flex w-full max-w-xl flex-col items-center">
           <Button
             onClick={spin}
