@@ -14,7 +14,7 @@ HungryGoHappy uses an open, link-based collaboration model without mandatory use
 
 ### Dual-Layer Storage & Offline Resilience
 The application employs a hybrid local/cloud caching strategy:
-1. **Local Cache (`localStorage`)**: Stores the list locally under the key `hungry_roulette_restaurants_${list_code}` (or legacy `hungry_roulette_restaurants` for `"default"`). Provides instant render times and offline availability.
+1. **Local Cache (`localStorage`)**: Stores the list locally under the key `hungrygohappy-restaurants:{list_code}` (or `hungrygohappy-restaurants` for `"default"`, with transparent backward-compatible migration from legacy `hungry-roulette-restaurants`). Provides instant render times and offline availability.
 2. **Cloud Source of Truth (`PostgreSQL`)**: Real-time cross-device persistence. On initial load, local data is uploaded/merged via `syncWithLocal()`, and real-time database changes are streamed via Supabase Realtime subscriptions.
 
 ---
