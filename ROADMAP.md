@@ -25,6 +25,8 @@
 
 ## Pending Fixes, Features, and Enhancements
 
+- [ ] (2026-11-27) Re-brand to 'HungryGoHappy' everywhere:
+  - [ ] Re-brand to 'HungryGoHappy' everywhere (source code, documentation, UI labels, reports, filenames, and database references), preserving historical references only when citing the original starter app (`hungry-roulette.lovable.app`); include backward-compatible migration for browser storage keys
 - [ ] (2026-11-09) List share URL QR code display:
   - [ ] Display the list's full shareable URL as a scannable QR code on the Share dialog so users can quickly share the list in person with nearby smartphone users
 - [ ] (2026-11-05) Test suite inventory & test scripts directory structure:
@@ -49,12 +51,14 @@
 
 ## Completed Features
 
-- [x] (2026-11-23) Flet companion Python application:
-  - [x] (2026-11-10) Maintain an up-to-date, functional, complete, and completely documented Flet-based companion Python application source (`/python-src/main.py`)
-  - [x] (2026-11-10) Maintain `/python-src/README.md` containing complete documentation for Software Architecture, Prerequisites, Build Instructions, and Dependency Inventory
-  - [x] (2026-11-10) Maintain runtime dependency manifest (`/python-src/requirements.txt`)
-  - [x] (2026-11-23) Maintain an up-to-date, functional, complete, comprehensive, and completely documented unit and regression test suite (`/python-src/test/` with 22 automated tests)
+- [x] (2026-11-30) Theme color palette fine-tuning:
+  - [x] (2026-11-30) Tuned default light theme background color tokens in `src/styles.css` (`--background: oklch(0.95 0.02 70)`) to achieve consistent warm cream paper aesthetic
+- [x] (2026-11-30) Flet companion Python application cross-environment portability:
+  - [x] (2026-11-30) Updated `python-src/Makefile` with dynamic `FLET_BIN` resolution via `PYTHON_VENV_ROOT` fallback to system `$PATH`
+  - [x] (2026-11-27) Refactored Flet companion application (`python-src/main.py`) for Flet 1.1.x compatibility (`ft.run`, `ButtonClass`, `make_padding`, multi-tier cache)
+  - [x] (2026-11-27) Expanded automated Python test suite to 28 tests across 6 files (`python-src/test/test_compat.py` adding cross-version compatibility tests)
   - [x] (2026-11-23) Multi-target packaging automation Makefile supporting test, wheel, Debian package, and Android APK builds (`/python-src/Makefile`, `/python-src/pyproject.toml`)
+  - [x] (2026-11-10) Maintained runtime dependency manifest (`/python-src/requirements.txt`) and software architecture documentation (`/python-src/README.md`, `/python-src/test/README.md`)
 - [x] (2026-11-12) Development Roadmap & Releases History page:
   - [x] (2026-11-10) Added "Development Roadmap & Releases History" link to the Gear menu drawer, opening `/roadmap` in a new browser tab (`target="_blank"`, `rel="noopener noreferrer"`)
   - [x] (2026-11-12) Dedicated `/roadmap` route rendering parsed sections from `ROADMAP.md` with live search filtering, severity badges, and quick-copy action
@@ -73,40 +77,4 @@
 - [x] (2026-11-10) Prebuild chatlog records in `/dev-logs`:
   - [x] (2026-11-10) Created `dev-logs/20261110-164300_ICT_prebuild_chatlog.md`
   - [x] (2026-11-09) Reconstructed, clearly labeled historical chatlogs for all earlier builds (2026-10-14, 10-15, 10-16, 10-19, 10-20, 10-22, 10-26, 11-02, 11-04, 11-05 14:15 ICT)
-  - [x] (2026-11-09) Created `dev-logs/20261109-145400_ICT_prebuild_chatlog.md` and `dev-logs/20261109-150100_ICT_prebuild_chatlog.md`
-  - [x] (2026-11-05) Created `dev-logs/20261105-140834_ICT_prebuild_chatlog.md`
-  - [x] (2026-11-03) Created `dev-logs/20261103-112700_ICT_prebuild_chatlog.md`
-- [x] (2026-11-05) Tracked Google Maps lists manager & resolver resilience:
-  - [x] (2026-11-04) Code implemented: `TrackedListsDialog.tsx`, cloud sync functions (`fetchTrackedSources`, `deleteTrackedSource`, `addTrackedSource`), contextual headers and jittered backoff in `gmaps-core.ts`
-  - [x] (2026-11-04) Unit and integration test suite passing (7 tests in `gmaps-retries.test.ts`, `gmaps-sync-plan.test.ts`, and `tracked-sources.test.ts`)
-  - [x] (2026-11-05) Live browser end-to-end verification passed (17-place shared list import, tracking registration, multi-device sync)
-- [x] (2026-11-04) Display-only preview URL truncation threshold adjusted to 60 characters (manual commits: `truncateForDisplay` default in `src/lib/restaurants.ts`, wired into `src/components/ImportPreview.tsx`)
-- [x] (2026-11-03) Importer reliability & deduplication (Batch 1 — verified live in browser):
-  - [x] (2026-11-03) Display-only URL truncation to 80 characters with trailing ellipses in preview
-  - [x] (2026-11-03) Custom-name-safe sync planner (`planGmapsSync` protecting user-renamed places)
-  - [x] (2026-11-03) Cross-format place deduplication by normalized URL and name (verified live: flags duplicate places, deselects, updates button count)
-  - [x] (2026-11-03) Shared-list source duplicate prevention (verified live: detects already-tracked list and offers "Sync now")
-  - [x] (2026-11-03) Mobile Google Maps shortlink manual 302 redirection (verified live: resolved 115 places without rate limits)
-- [x] (2026-11-03) CSV export formula neutralization (`safeSpreadsheetText` prepending `'` on export and preview confirmation)
-- [x] (2026-11-03) Active ImportPreview JSX fix: valid className for flex layout
-- [x] (2026-11-02) Mobile Google Maps shortlink resolver: Manual 302 redirect handling reading `Location` header directly to bypass 429 rate-limiting
-- [x] (2026-10-26) Resolver browser headers + HTTP 429 retry backoff + "Google Maps is busy" message
-- [x] (2026-10-26) List-sharing tip in Add dialog
-- [x] (2026-10-26) Single-place names formatted as "{name} [{plusCode}]"
-- [x] (2026-10-26) Daily auto-refresh of imported Google Maps lists (03:00 Bangkok)
-- [x] (2026-10-22) "Copy to another list" in Share dialog (existing or new target, keep-history vs start-fresh choice, duplicate skip, cloud sync)
-- [x] (2026-10-20) Cloud sync across devices
-- [x] (2026-10-20) FAQ homepage ("Hungry? Let's Go Happy!")
-- [x] (2026-10-19) Edit/delete mode in All restaurants
-- [x] (2026-10-19) + Add dialog (Google Maps link/list + CSV) with inline name editing
-- [x] (2026-10-16) Group-code lists (/{code}, /{code}/add)
-- [x] (2026-10-16) Share dialog + CSV download
-- [x] (2026-10-16) Verify menu, sorting, and visit recording
-- [x] (2026-10-15) Full sortable restaurant list with map links and three-month visit counts
-- [x] (2026-10-15) Update spin label ("Where To Eat/Drink Today?") and limit gear menu to five restaurants
-- [x] (2026-10-15) Spin result: mini map, Let's Go, re-spin, reset
-- [x] (2026-10-15) Import preview for all add channels
-- [x] (2026-10-15) Changed restaurant data schema: Google Maps URL as primary unique key, name optional / auto-retrieved
-- [x] (2026-10-14) /add?gmapslink=... route to add a restaurant via URL parameter (verified: name extracted, duplicate detected)
-- [x] (2026-10-14) CSV upload for adding restaurants (verified: 3-row CSV imported, dedupe works)
-- [x] (2026-10-14) Rebuild Hungry Roulette (cream bg, chunky orange button, settings gear)
+  - [x] (2026-11-09) Created `dev-logs/20261109-
