@@ -24,6 +24,7 @@ export type Database = {
           source_url: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           gmaps_list_id: string
@@ -60,9 +61,10 @@ export type Database = {
           province: string | null
           source_list_id: string | null
           updated_at: string
-          visit_dates: Json
+          visit_dates: NonNullable<Json>
           visits: number
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -78,7 +80,7 @@ export type Database = {
           province?: string | null
           source_list_id?: string | null
           updated_at?: string
-          visit_dates?: Json
+          visit_dates?: NonNullable<Json>
           visits?: number
         }
         Update: {
@@ -96,7 +98,7 @@ export type Database = {
           province?: string | null
           source_list_id?: string | null
           updated_at?: string
-          visit_dates?: Json
+          visit_dates?: NonNullable<Json>
           visits?: number
         }
         Relationships: []
