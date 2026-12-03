@@ -8,13 +8,13 @@ export const Route = createFileRoute("/$list/")({
   }),
   head: () => ({
     meta: [
-      { title: "Hungry Roulette — Where to go for lunch today?" },
+      { title: "HungryGoHappy — Where to go for lunch today?" },
       {
         name: "description",
         content:
-          "Can't decide where to eat? Spin the hungry roulette and let fate pick your lunch spot.",
+          "Can't decide where to eat? Spin the HungryGoHappy wheel and let fate pick your lunch spot.",
       },
-      { property: "og:title", content: "Hungry Roulette" },
+      { property: "og:title", content: "HungryGoHappy" },
       {
         property: "og:description",
         content: "Let fate pick your lunch spot.",
@@ -25,7 +25,6 @@ export const Route = createFileRoute("/$list/")({
   }),
   component: Index,
 });
-
 
 function Index() {
   const { view } = Route.useSearch();
