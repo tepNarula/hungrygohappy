@@ -3,7 +3,7 @@
  * @description Application root layout and shell configuration for TanStack Start.
  * 
  * Configures:
- * 1. Global <head> metadata, fonts (Fraunces & Inter), stylesheets, and favicon.
+ * 1. Global <head> metadata (HungryGoHappy branding), fonts (Fraunces & Inter), stylesheets, and favicon.
  * 2. Early inline anti-FOUC script ensuring dark mode defaults on initial visit
  *    without client-side hydration flicker.
  * 3. Top-left persistent theme control (<TopHeaderControls />) mounted globally.
@@ -92,9 +92,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hungry Roulette" },
+      { title: "HungryGoHappy" },
       { name: "description", content: "Let fate pick your lunch spot." },
-      { property: "og:title", content: "Hungry Roulette" },
+      { property: "og:title", content: "HungryGoHappy" },
       { property: "og:description", content: "Let fate pick your lunch spot." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
