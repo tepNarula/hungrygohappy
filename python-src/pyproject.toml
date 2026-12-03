@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [
     { name = "Prathep Narula", email = "prathep@gmail.com" }
 ]
-keywords = ["food", "restaurants", "roulette", "flet", "flutter", "android"]
+keywords = ["food", "restaurants", "hungrygohappy", "flet", "flutter", "android"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: X11 Applications",
