@@ -32,7 +32,7 @@ ___[Development Logs & Test Reports Documentation](./dev-logs/README.md)___
 ### Cross-Platform Companion (Android / Desktop / Web)
 - **Python 3.10+ / Flet (1.1.x & 0.x)** — Native Android release APK, desktop, and web companion client located under `/python-src/`
 - **Multi-Target Packaging** — Automated `Makefile` supporting Wheel (`.whl`), Debian (`.deb`), and Android APK builds
-- **Automated Regression Suite** — 22 standard-library unit tests under `/python-src/test/` with headless CI/CD stubs
+- **Automated Regression Suite** — 28 standard-library unit tests across 6 suites under `/python-src/test/` with headless CI/CD stubs
 
 ### Cloud Backend & Services
 - **Lovable Cloud (PostgreSQL)**:
