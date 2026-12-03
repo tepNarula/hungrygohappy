@@ -32,7 +32,7 @@ A cross-platform Python companion application for **HungryGoHappy**, built with 
 1. **User Interface (`main.py`)**:
    - Built using Flet controls (`ft.Container`, `ft.Button`/`ft.FilledButton`, `ft.Row`, `ft.TextField`) compatible with Flet 1.1.x and Flet 0.x.
    - Implements Material 3 theming with HungryGoHappy's signature warm palette (`#EA580C` burnt orange) and full Dark/Light theme switching.
-   - Smooth roulette slot-machine rolling animation with configurable location filtering.
+   - Smooth slot-machine rolling animation with configurable location filtering.
 2. **Data & Synchronization Layer**:
    - Connects directly to the PostgreSQL database via `supabase-py` using the anon publishable key.
    - Multi-tier caching: loads instant offline state from device storage (`client_storage`, `session.store`, or memory fallback) before fetching live changes from the cloud.
