@@ -8,10 +8,10 @@ export const Route = createFileRoute("/$list/add")({
   }),
   head: ({ params }) => ({
     meta: [
-      { title: `Add to ${params.list} — Hungry Go Happy` },
-      { name: "description", content: "Add a restaurant to your lunch roulette from a Google Maps link." },
-      { property: "og:title", content: `Add to ${params.list} — Hungry Go Happy` },
-      { property: "og:description", content: "Add a restaurant to your lunch roulette from a Google Maps link." },
+      { title: `Add to ${params.list} — HungryGoHappy` },
+      { name: "description", content: "Add a restaurant to your lunch picker from a Google Maps link." },
+      { property: "og:title", content: `Add to ${params.list} — HungryGoHappy` },
+      { property: "og:description", content: "Add a restaurant to your lunch picker from a Google Maps link." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
