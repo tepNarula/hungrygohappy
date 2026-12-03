@@ -1,6 +1,6 @@
 /**
  * @file src/routes/roadmap.tsx
- * @description Dedicated "Development Roadmap & Releases History" route for Hungry Roulette.
+ * @description Dedicated "Development Roadmap & Releases History" route for HungryGoHappy.
  * 
  * Provides an interactive, accessible dashboard displaying the active roadmap:
  * 1. Partially Implemented / Unverified items (with current verification status)
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/roadmap")({
       { title: "Development Roadmap & Releases History | HungryGoHappy" },
       {
         property: "og:title",
-        content: "Development Roadmap & Releases History | Hungry Roulette",
+        content: "Development Roadmap & Releases History | HungryGoHappy",
       },
       {
         property: "og:description",
