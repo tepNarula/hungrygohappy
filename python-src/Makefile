@@ -80,9 +80,8 @@ deb: clean-deb
 	@mkdir -p $(DEB_ROOT)/usr/local/bin
 	@mkdir -p $(DEB_ROOT)/usr/share/$(PACKAGE_NAME)
 	@mkdir -p $(DEB_ROOT)/usr/share/applications
-	@printf "Package: %s\nVersion: %s\nSection: utils\nPriority: optional\nArchitecture: %s\nDepends: python3 (>= 3.10), python3-pip\nMaintainer: %s\nDescription: %s\n Companion client for HungryGoHappy restaurant picker with offline caching,\n Lovable Cloud synchronization, and location-based roulette filtering.\n" \
+	@printf "Package: %s\nVersion: %s\nSection: utils\nPriority: optional\nArchitecture: %s\nDepends: python3 (>= 3.10), python3-pip\nMaintainer: %s\nDescription: %s\n Companion client for HungryGoHappy restaurant picker with offline caching,\n Lovable Cloud synchronization, and location-based candidate filtering.\n" \
 		"$(PACKAGE_NAME)" "$(VERSION)" "$(ARCHITECTURE)" "$(MAINTAINER)" "$(DESCRIPTION)" > $(DEB_ROOT)/DEBIAN/control
-	@cp main.py $(DEB_ROOT)/usr/share/$(PACKAGE_NAME)/ 2>/dev/null || touch $(DEB_ROOT)/usr/share/$(PACKAGE_NAME)/main.py
 	@cp requirements.txt $(DEB_ROOT)/usr/share/$(PACKAGE_NAME)/ 2>/dev/null || touch $(DEB_ROOT)/usr/share/$(PACKAGE_NAME)/requirements.txt
 	@printf '#!/bin/bash\nset -e\nexport PYTHONPATH="/usr/share/%s:$$PYTHONPATH"\nexec python3 /usr/share/%s/main.py "$$@"\n' \
 		"$(PACKAGE_NAME)" "$(PACKAGE_NAME)" > $(DEB_ROOT)/usr/local/bin/$(PACKAGE_NAME)
