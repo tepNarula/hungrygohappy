@@ -76,7 +76,11 @@ export function locationLabel(r: Restaurant): string {
 
 export const DEFAULT_RESTAURANTS: Restaurant[] = [];
 
-const STORAGE_KEY = "hungry-roulette-restaurants";
+/** Rebranded active localStorage key prefix for HungryGoHappy */
+export const STORAGE_KEY = "hungrygohappy-restaurants";
+
+/** Legacy localStorage key prefix preserved for seamless backward-compatible migration */
+export const LEGACY_STORAGE_KEY = "hungry-roulette-restaurants";
 
 const PLUS_CODE = /\b([23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3})\b/i;
 
@@ -120,14 +124,42 @@ export function normalizeListCode(code: string | undefined): string {
   return (code ?? "").trim().toLowerCase() || "default";
 }
 
-function storageKey(list: string | undefined): string {
+/** Generates the active HungryGoHappy localStorage key for a given list code */
+export function storageKey(list: string | undefined): string {
   const code = normalizeListCode(list);
   return code === "default" ? STORAGE_KEY : `${STORAGE_KEY}:${code}`;
 }
 
+/** Generates the legacy Hungry Roulette localStorage key for migration lookups */
+export function legacyStorageKey(list: string | undefined): string {
+  const code = normalizeListCode(list);
+  return code === "default" ? LEGACY_STORAGE_KEY : `${LEGACY_STORAGE_KEY}:${code}`;
+}
+
+/**
+ * Loads restaurants from browser localStorage with transparent backward-compatible migration.
+ * If data does not exist under the new `hungrygohappy-restaurants` key, it falls back to
+ * `hungry-roulette-restaurants`, copies the data over to the new key, and returns the result.
+ */
 export function loadRestaurants(list?: string): Restaurant[] {
   try {
-    const raw = window.localStorage.getItem(storageKey(list));
+    const key = storageKey(list);
+    let raw = window.localStorage.getItem(key);
+
+    // Backward-compatible migration: fallback to legacy key if not yet migrated
+    if (!raw) {
+      const legKey = legacyStorageKey(list);
+      const legacyRaw = window.localStorage.getItem(legKey);
+      if (legacyRaw) {
+        raw = legacyRaw;
+        try {
+          window.localStorage.setItem(key, legacyRaw);
+        } catch {
+          // Ignore storage write errors in restricted or quota-exceeded environments
+        }
+      }
+    }
+
     if (!raw) return DEFAULT_RESTAURANTS;
     const parsed = JSON.parse(raw) as Array<Partial<Restaurant> & { name?: string }>;
     if (!Array.isArray(parsed)) return DEFAULT_RESTAURANTS;
