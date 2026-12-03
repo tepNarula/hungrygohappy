@@ -1,6 +1,6 @@
 /**
  * @file src/components/TopHeaderControls.tsx
- * @description Global top-left header utility controls for Hungry Roulette.
+ * @description Global top-left header utility controls for HungryGoHappy.
  * 
  * Provides interactive capability:
  * - Theme Switcher (Light / Dark mode):
