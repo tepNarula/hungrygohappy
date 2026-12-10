@@ -50,7 +50,6 @@ class TestCrossVersionCompat(unittest.TestCase):
         mock_page = MagicMock(spec=[])
         items = [
             Restaurant(
-                id="https://maps.google.com/test",
                 google_maps_url="https://maps.google.com/test",
                 name="Fallback Bistro",
                 list_code="test-list",
