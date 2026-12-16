@@ -1,5 +1,8 @@
 /** Server-side Google Maps fetching helpers (used by the resolver and the daily refresh). */
 
+import { placeIdFromGmapsUrl } from "@/lib/restaurants";
+import type { DayHours, PlaceHours } from "@/lib/opening-hours";
+
 export const BROWSER_HEADERS: Record<string, string> = {
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
@@ -158,8 +161,6 @@ export async function fetchGmapsList(listId: string): Promise<{ title?: string |
 
 // ---------- Opening hours ----------
 
-import type { DayHours, PlaceHours } from "@/lib/opening-hours";
-
 const DAY_INDEX: Record<string, number> = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6, Sunday: 7 };
 
 function isWeek(node: unknown): node is any[][] {
@@ -208,20 +209,36 @@ export function parsePlaceHours(text: string): PlaceHours {
 
 /** Look up a place's weekly hours via its Google feature id (found in list data or the place URL). */
 export async function fetchPlaceHours(url: string, placeId?: string): Promise<PlaceHours | null> {
-  // Normalize stored IDs first so both fixed and legacy imports produce a valid Google request.
-  let id = normalizePlaceId(placeId)
-    ?? normalizePlaceId(url.match(/!1s(0x[0-9a-f]+:0x[0-9a-f]+)/i)?.[1])
-    ?? normalizePlaceId(url.match(/[?&]ftid=(0x[0-9a-f]+:0x[0-9a-f]+)/i)?.[1]);
-  if (!id && SHORT_HOSTS.has(new URL(url).hostname)) {
-    // A shortlink hides its feature ID until Google returns the canonical destination URL.
+  // Reject malformed or non-HTTPS links before performing any upstream request.
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    return null;
+  }
+  if (parsedUrl.protocol !== "https:") return null;
+
+  // Prefer the stored ID, then recover IDs embedded in current and legacy URL formats.
+  let id = normalizePlaceId(placeId) ?? normalizePlaceId(placeIdFromGmapsUrl(url));
+  if (!id && SHORT_HOSTS.has(parsedUrl.hostname.toLowerCase())) {
+    // A shortlink hides its feature ID until Google returns its canonical destination URL.
     const expanded = await expandShortlink(url);
-    id = normalizePlaceId(expanded.match(/!1s(0x[0-9a-f]+:0x[0-9a-f]+)/i)?.[1])
-      ?? normalizePlaceId(expanded.match(/[?&]ftid=(0x[0-9a-f]+:0x[0-9a-f]+)/i)?.[1]);
+    id = normalizePlaceId(placeIdFromGmapsUrl(expanded));
   }
   if (!id) {
-    // Diagnostics distinguish an unusable stored ID from a provider-side response failure.
-    console.error("place hours: no usable feature ID", { url, placeId });
-    return null;
+    // Coordinate-only and imported search links need one page read to reveal their feature ID.
+    const sourcePage = await politeFetch(url);
+    if (!sourcePage.ok) {
+      console.error("place hours: source page failed", { status: sourcePage.status });
+      return null;
+    }
+    const sourceHtml = await sourcePage.text();
+    id = normalizePlaceId(placeIdFromGmapsUrl(sourcePage.url)) ?? normalizePlaceId(placeIdFromGmapsUrl(sourceHtml));
+    if (!id) {
+      // Keep provider markup and submitted URLs out of error responses sent to the browser.
+      console.error("place hours: no usable feature ID", { host: parsedUrl.hostname });
+      return null;
+    }
   }
   // Fetch the compact place page, which contains the endpoint for the weekly-hours payload.
   const page = await politeFetch(`https://www.google.com/maps/place/data=!4m2!3m1!1s${id}?hl=en`);
@@ -236,7 +253,8 @@ export async function fetchPlaceHours(url: string, placeId?: string): Promise<Pl
     console.error("place hours: preview endpoint missing", { id, htmlLength: html.length });
     return null;
   }
-  const res = await politeFetch(`https://www.google.com/maps/${preview}`);
+  // Google serves this internal detail endpoint as an XHR and expects a Maps same-origin context.
+  const res = await politeFetch(`https://www.google.com/maps/${preview}`, { headers: LIST_HEADERS });
   if (!res.ok) {
     console.error("place hours: preview request failed", { id, status: res.status });
     return null;

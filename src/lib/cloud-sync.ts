@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { locationColumns, normalizeListCode, uniqueRestaurants, type Restaurant } from "@/lib/restaurants";
+import { locationColumns, normalizeListCode, placeIdFromGmapsUrl, uniqueRestaurants, type Restaurant } from "@/lib/restaurants";
 import { planGmapsSync } from "@/lib/gmaps-sync-plan";
 
 type Row = {
@@ -48,7 +48,8 @@ function fromRow(row: Row): Restaurant {
     name: row.name ?? undefined,
     gmapsName: row.gmaps_name ?? undefined,
     sourceListId: row.source_list_id ?? undefined,
-    placeId: row.gmaps_place_id ?? undefined,
+    // Older rows often keep the feature ID only inside their canonical Google Maps URL.
+    placeId: row.gmaps_place_id ?? placeIdFromGmapsUrl(row.google_maps_url),
     city: row.city ?? undefined,
     province: row.province ?? undefined,
     postalCode: row.postal_code ?? undefined,

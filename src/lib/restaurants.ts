@@ -21,6 +21,19 @@ export interface Restaurant {
 
 export type PlaceMeta = Pick<Restaurant, "city" | "province" | "postalCode" | "country" | "placeId">;
 
+/** Recover Google's feature identifier from canonical place URLs or query-string IDs. */
+export function placeIdFromGmapsUrl(link: string): string | undefined {
+  // Decode URL-escaped separators while preserving the original value if it is malformed.
+  let decoded = link;
+  try {
+    decoded = decodeURIComponent(link);
+  } catch {
+    // The feature ID can still be found in the raw URL when another section is malformed.
+  }
+  // Google uses both the `!1s` path marker and the `ftid` query parameter for feature IDs.
+  return decoded.match(/(?:!1s|ftid=)(0x-?[0-9a-f]{1,16}:0x-?[0-9a-f]{1,16})/i)?.[1];
+}
+
 /**
  * Best-effort split of a Google formatted address into location fields.
  * "9/3 Alley, Thung Maha Mek, Sathon, Bangkok 10120" → city Sathon, province Bangkok, postal 10120.

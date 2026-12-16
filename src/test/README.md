@@ -14,6 +14,7 @@ src/test/
 ├── setup.ts                      # Global Vitest / jsdom environment harness
 ├── app-routing.test.tsx          # Route tree definition and root routing verification
 ├── gmaps-place-id.test.ts        # Google 64-bit signed/unsigned place ID normalization
+├── opening-hours.test.ts         # Google schedule parsing, closures, overnight hours, and status timing
 ├── gmaps-retries.test.ts         # Google Maps HTTP 429 throttling & jittered backoff
 ├── gmaps-sync-plan.test.ts       # 3-way sync planner and custom name preservation
 ├── location-filter.test.ts       # Location metadata extraction and pre-spin filtering
@@ -31,7 +32,7 @@ src/test/
 Tests are executed with **Vitest**:
 
 ```bash
-# Run all 28 unit and integration tests across 8 test suites
+# Run all 45 unit and integration tests across 9 test suites
 bunx vitest run
 
 # Run tests in watch mode during active development
@@ -57,6 +58,13 @@ bunx vitest
   - Verifies that Google's signed 64-bit decimal halves are properly wrapped to unsigned 64-bit hexadecimal strings via `BigInt.asUintN(64, ...)` without leaking minus signs (e.g., preventing malformed shapes like `0x-1b20...`).
   - Ensures legacy signed-hex IDs already stored in the database are normalized on-the-fly to canonical unsigned IDs without requiring a database migration.
   - Rejects non-place strings and handles undefined inputs defensively.
+
+### `opening-hours.test.ts` — Google Schedule Parsing & Local Status (12 tests)
+- **Target Modules**: `src/lib/gmaps-core.ts` (`parsePlaceHours`) and `src/lib/opening-hours.ts` (`computeOpenStatus`, `describeStatus`)
+- **Design Intent**:
+  - Parses Google anti-XSSI responses, multiple daily intervals, 24-hour schedules, and temporary/permanent closure labels.
+  - Covers open, closed, opening-soon, closing-soon, exact 60-minute thresholds, and past-midnight schedule spillover using fixed local dates.
+  - Keeps missing or malformed provider schedules in the explicit "Hours unlisted" state.
 
 ---
 

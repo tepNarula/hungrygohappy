@@ -2,12 +2,6 @@
 
 ## Partially Implemented / Unverified
 
-- [ ] (2026-11-09) Location metadata & place opening hours pipeline:
-  - [x] (2026-11-09) Pre-spin location filter (match counter, city/province chips, text input) limits spin candidates — verified in browser (217 → 12 for "bangkok")
-  - [x] (2026-11-09) Result card displays location label and status badge ("Open", "Closed", "Hours unlisted") with Back button
-  - [x] (2026-11-09) Unit test suite passing (`src/test/location-filter.test.ts` — 6 tests)
-  - [ ] (2026-11-09) Google Maps place opening hours live fetch and sync (currently returns "Hours unlisted" due to Google 403 blocking anonymous scraping)
-
 ---
 
 ## Pending Security Issues Found by Lovable Scanner
@@ -44,6 +38,12 @@
 
 ## Completed Features
 
+
+- [x] (2026-12-16) Location metadata & place opening hours pipeline:
+  - [x] Location filters use synced city, province, postal/ZIP code, and country metadata; older Google place URLs recover embedded feature IDs when the database field is empty.
+  - [x] Google opening-hours lookup sends the expected Maps detail-request context and can resolve feature IDs from short links, canonical URLs, or Google place-page markup.
+  - [x] Result status reports open/closed schedules, upcoming opening/closing times, 60-minute soon states, overnight hours, and temporary/permanent closures; unavailable provider data remains "Hours unlisted".
+  - [x] Added 15 focused place-ID and opening-hours tests; live schedule verification is recorded in the corresponding dev log and on-demand report.
 - [x] (2026-12-10) Re-brand to 'HungryGoHappy' everywhere:
   - [x] (2026-12-03) Re-branded web routing head metadata, route titles, and Open Graph tags across `src/routes/`
   - [x] (2026-12-03) Migrated browser local storage keys from `hungry-roulette-restaurants` to `hungrygohappy-restaurants` with automatic legacy fallback

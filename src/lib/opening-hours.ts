@@ -64,10 +64,10 @@ export function computeOpenStatus(hours: PlaceHours | null | undefined, now = ne
 
 export function describeStatus(s: OpenStatus): string {
   switch (s.kind) {
-    case "open": return `Might be open · closes ${s.closesAt}`;
+    case "open": return `Currently open · closes ${s.closesAt}`;
     case "closing_soon": return `Closing soon · closes ${s.closesAt}`;
     case "opening_soon": return `Opening soon · opens ${s.opensAt}`;
-    case "closed": return s.opensAt ? `Closed · opens ${s.opensDay} ${s.opensAt}` : "Closed";
+    case "closed": return s.opensAt ? `Currently closed · opens ${s.opensDay} ${s.opensAt}` : "Currently closed";
     case "temporarily_closed": return "Temporarily closed";
     case "permanently_closed": return "Permanently closed";
     case "unlisted": return "Hours unlisted";

@@ -1,6 +1,7 @@
 /** Regression coverage for Google's signed 64-bit place-ID representation. */
 import { describe, expect, it } from "vitest";
 import { normalizePlaceId, toHexId } from "@/lib/gmaps-core";
+import { placeIdFromGmapsUrl } from "@/lib/restaurants";
 
 /** Canonical ID used by a real place whose low half has its sign bit set. */
 const CANONICAL_ID = "0x3102bf84957100fd:0xe4dffd4135acd87c";
@@ -26,5 +27,18 @@ describe("Google Maps place IDs", () => {
     // Non-ID input must not be fetched or treated as a place identifier.
     expect(normalizePlaceId("not-a-place-id")).toBeUndefined();
     expect(normalizePlaceId(undefined)).toBeUndefined();
+  });
+
+  it("recovers feature IDs embedded in canonical Google Maps place URLs", () => {
+    // Imported URLs commonly contain the same feature ID used by the hours endpoint.
+    expect(placeIdFromGmapsUrl(`https://www.google.com/maps/place/Cafe/data=!4m2!3m1!1s${CANONICAL_ID}`)).toBe(CANONICAL_ID);
+    // The query-string `ftid` representation is another Google-supported URL shape.
+    expect(placeIdFromGmapsUrl(`https://www.google.com/maps?ftid=${encodeURIComponent(CANONICAL_ID)}`)).toBe(CANONICAL_ID);
+  });
+
+  it("recovers legacy signed feature IDs without rewriting their stored representation", () => {
+    // Normalize only at the server boundary so existing URL data remains non-destructive.
+    expect(placeIdFromGmapsUrl("https://www.google.com/maps/place/data=!4m2!3m1!1s0x3102bf84957100fd:0x-1b2002beca532784"))
+      .toBe("0x3102bf84957100fd:0x-1b2002beca532784");
   });
 });
