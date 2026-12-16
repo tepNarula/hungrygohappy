@@ -189,21 +189,25 @@ export function parsePlaceHours(text: string): PlaceHours {
     return { state: "unknown", week: [] };
   }
   const state = /"Permanently closed"/.test(text) ? "permanently_closed" : /"Temporarily closed"/.test(text) ? "temporarily_closed" : "operational";
-  const week: DayHours[] = (findWeek(json) ?? []).map((d) => {
-    const intervals: Array<[number, number]> = [];
-    for (const slot of (Array.isArray(d[3]) ? d[3] : []) as any[]) {
-      const label = String(slot?.[0] ?? "");
-      if (/24 hours/i.test(label)) { intervals.push([0, 1440]); continue; }
-      const times = slot?.[1];
-      if (!Array.isArray(times) || times.length < 2) continue;
-      const s = toMin(times[0]);
-      let e = toMin(times[1]);
-      if (!Number.isFinite(s) || !Number.isFinite(e)) continue;
-      if (e <= s) e += 1440;
-      intervals.push([s, e]);
-    }
-    return { day: DAY_INDEX[d[0]]!, intervals };
-  });
+  const week: DayHours[] = (findWeek(json) ?? [])
+    .map((d) => {
+      const intervals: Array<[number, number]> = [];
+      for (const slot of (Array.isArray(d[3]) ? d[3] : []) as any[]) {
+        const label = String(slot?.[0] ?? "");
+        if (/24 hours/i.test(label)) { intervals.push([0, 1440]); continue; }
+        const times = slot?.[1];
+        if (!Array.isArray(times) || times.length < 2) continue;
+        const s = toMin(times[0]);
+        let e = toMin(times[1]);
+        if (!Number.isFinite(s) || !Number.isFinite(e)) continue;
+        if (e <= s) e += 1440;
+        intervals.push([s, e]);
+      }
+      return { day: DAY_INDEX[d[0]]!, intervals };
+    })
+    // Only retain days with operational intervals so days off do not pollute weekly schedule maps.
+    .filter((d) => d.intervals.length > 0);
+
   return { state: week.length ? state : state === "operational" ? "unknown" : state, week };
 }
 
