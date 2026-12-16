@@ -7,7 +7,7 @@
 ## Pending Security Issues Found by Lovable Scanner
 
 - [ ] (2026-11-03) [Critical] `gmaps_list_sources` deletion policy allows any client knowing the group code to delete tracked lists (`DELETE USING (true)`). A shared-list member can drop an entire list source.
-- [ ] (2026-11-03) [Warning] `restaurants` deletion policy allows any client knowing the group code to delete restaurant rows (`DELETE USING (true)`).
+- [ ] (2026-11-03) [Critical] `restaurants` deletion policy allows any client knowing the group code to delete restaurant rows (`DELETE USING (true)`).
 - [ ] (2026-11-03) [Warning] Formula injection in shared-list downloads: user-supplied place names beginning with `=, +, -, @, \t, \r` can execute formulas if opened in spreadsheet software without sanitization. (Neutralized in CSV export & preview confirmation via `safeSpreadsheetText`; direct database edits remain a potential risk).
 
 ---
@@ -37,7 +37,6 @@
 ---
 
 ## Completed Features
-
 
 - [x] (2026-12-16) Location metadata & place opening hours pipeline:
   - [x] Location filters use synced city, province, postal/ZIP code, and country metadata; older Google place URLs recover embedded feature IDs when the database field is empty.
