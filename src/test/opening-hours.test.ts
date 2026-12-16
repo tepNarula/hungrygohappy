@@ -71,8 +71,15 @@ describe("opening status against local time", () => {
   });
 
   it("keeps overnight schedules open after midnight", () => {
-    expect(computeOpenStatus(hours({ day: 3, intervals: [[21 * 60, 26 * 60]] }), new Date(2026, 0, 8, 1, 0)))
+    // 00:30 on Thursday with Wednesday 21:00-02:00 schedule has 90 minutes remaining (open)
+    expect(computeOpenStatus(hours({ day: 3, intervals: [[21 * 60, 26 * 60]] }), new Date(2026, 0, 8, 0, 30)))
       .toEqual({ kind: "open", closesAt: "2:00 AM" });
+  });
+
+  it("reports closing soon after midnight when within 60 minutes of overnight closing", () => {
+    // 01:00 on Thursday with Wednesday 21:00-02:00 schedule has exactly 60 minutes remaining (closing soon)
+    expect(computeOpenStatus(hours({ day: 3, intervals: [[21 * 60, 26 * 60]] }), new Date(2026, 0, 8, 1, 0)))
+      .toEqual({ kind: "closing_soon", closesAt: "2:00 AM", minutes: 60 });
   });
 
   it("reports temporary and permanent closures before checking weekly hours", () => {
