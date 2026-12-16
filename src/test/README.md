@@ -32,7 +32,7 @@ src/test/
 Tests are executed with **Vitest**:
 
 ```bash
-# Run all 45 unit and integration tests across 9 test suites
+# Run all 44 unit and integration tests across 9 test suites
 bunx vitest run
 
 # Run tests in watch mode during active development
@@ -52,12 +52,15 @@ bunx vitest
 
 ---
 
-### `gmaps-place-id.test.ts` — Google Maps 64-bit Place ID Normalization (3 tests)
+### `gmaps-place-id.test.ts` — Google Maps 64-bit Place ID Normalization (5 tests)
 - **Target Module**: `src/lib/gmaps-core.ts` (`toHexId`, `normalizePlaceId`)
 - **Design Intent**:
   - Verifies that Google's signed 64-bit decimal halves are properly wrapped to unsigned 64-bit hexadecimal strings via `BigInt.asUintN(64, ...)` without leaking minus signs (e.g., preventing malformed shapes like `0x-1b20...`).
   - Ensures legacy signed-hex IDs already stored in the database are normalized on-the-fly to canonical unsigned IDs without requiring a database migration.
   - Rejects non-place strings and handles undefined inputs defensively.
+  - Tests canonical URL and legacy `ftid` extraction helpers (`placeIdFromGmapsUrl`).
+
+---
 
 ### `opening-hours.test.ts` — Google Schedule Parsing & Local Status (12 tests)
 - **Target Modules**: `src/lib/gmaps-core.ts` (`parsePlaceHours`) and `src/lib/opening-hours.ts` (`computeOpenStatus`, `describeStatus`)
@@ -105,13 +108,14 @@ bunx vitest
 
 ---
 
-### `restaurant-visits.test.ts` — Visit Frequency & Historical Tracking (4 tests)
+### `restaurant-visits.test.ts` — Visit Frequency & Historical Tracking (6 tests)
 - **Target Module**: `src/lib/restaurants.ts` (`recentVisitCount`, `knownVisitDates`, `saveRestaurants`, `loadRestaurants`)
 - **Design Intent**:
   - Ensures only visits occurring within the last 3 calendar months (inclusive) are counted toward recent frequency.
   - Verifies backward-compatibility for legacy data that only recorded cumulative `visits` and a single `lastVisitedAt`.
   - Confirms persistence round-trips to `localStorage`.
   - Tests edge-case date arithmetic across month-end boundaries (e.g. February 28 vs May 31).
+  - Validates backward-compatible migration of legacy browser storage keys (`hungry-roulette-restaurants` to `hungrygohappy-restaurants`).
 
 ---
 
