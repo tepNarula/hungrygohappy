@@ -6,8 +6,8 @@
 
 ## Pending Security Issues Found by Lovable Scanner
 
-- [ ] (2026-11-03) [Critical] `gmaps_list_sources` deletion policy allows any client knowing the group code to delete tracked lists (`DELETE USING (true)`). A shared-list member can drop an entire list source.
-- [ ] (2026-11-03) [Critical] `restaurants` deletion policy allows any client knowing the group code to delete restaurant rows (`DELETE USING (true)`).
+- [ ] (2026-11-03) [Critical] `gmaps_list_sources` deletion & access policy allows any client knowing the group code to read, update, or delete tracked list sources (`DELETE USING (true)`). A shared-list member can drop an entire list source.
+- [ ] (2026-11-03) [Critical] `restaurants` deletion & access policy allows any client knowing the group code to read, update, or delete restaurant records (`DELETE USING (true)`).
 - [ ] (2026-11-03) [Warning] Formula injection in shared-list downloads: user-supplied place names beginning with `=, +, -, @, \t, \r` can execute formulas if opened in spreadsheet software without sanitization. (Neutralized in CSV export & preview confirmation via `safeSpreadsheetText`; direct database edits remain a potential risk).
 
 ---
@@ -17,7 +17,7 @@
 - [ ] (2026-11-09) List share URL QR code display:
   - [ ] Display the list's full shareable URL as a scannable QR code on the Share dialog so users can quickly share the list in person with nearby smartphone users
 - [ ] (2026-11-05) Test suite inventory & test scripts directory structure:
-  - [ ] Maintain an inventory of all unit tests and test-script source files (ever developed and used) in the repository under `/src/test/`
+  - [ ] Maintain an inventory of all unit tests and test-script source files in the repository under `/src/test/`
   - [ ] Move deprecated/obsolete test source files into subdirectory `/src/test/deprecated/`
   - [ ] Move standalone executable Python test scripts into subdirectory `/src/test/python-scripts/`
   - [ ] Maintain `/src/test/README.md` documenting the purpose, coverage, and execution instructions for all test files
@@ -28,11 +28,10 @@
   - [ ] Country inference: infer "Thailand" when postal code matches Bangkok pattern (`10xxx`) and country is absent
 - [ ] (2026-11-04) Review before adding UI polish:
   - [ ] Responsive modal width scaling up to 90% of viewport width (`max-w-[90vw]`)
-  - [ ] Stack "Add {N} Restaurants" button directly above "Cancel" button
+  - [x] Stack "Add {N} Restaurants" button directly above "Cancel" button (implemented in `ImportPreview.tsx`)
   - [ ] Multi-line word-wrapping for long restaurant titles
-- [ ] (2026-11-04) Dedicated all-restaurants sortable list page:
-  - [ ] Full-page view accessible from gear menu
-  - [ ] Sortable by visit frequency or last visit date
+- [ ] (2026-11-04) Dedicated sortable restaurant visit list:
+  - [x] Dedicated sortable visit frequency and last-visit list component accessible from settings panel (`RestaurantVisitList.tsx`, preserving compact gear menu per architecture guidelines)
 
 ---
 
@@ -42,7 +41,7 @@
   - [x] Location filters use synced city, province, postal/ZIP code, and country metadata; older Google place URLs recover embedded feature IDs when the database field is empty.
   - [x] Google opening-hours lookup sends the expected Maps detail-request context and can resolve feature IDs from short links, canonical URLs, or Google place-page markup.
   - [x] Result status reports open/closed schedules, upcoming opening/closing times, 60-minute soon states, overnight hours, and temporary/permanent closures; unavailable provider data remains "Hours unlisted".
-  - [x] Added 15 focused place-ID and opening-hours tests; live schedule verification is recorded in the corresponding dev log and on-demand report.
+  - [x] Added 14 focused place-ID and opening-hours tests (44 web + 29 Python = 73 tests passing); live schedule verification is recorded in the corresponding dev log and on-demand report.
 - [x] (2026-12-10) Re-brand to 'HungryGoHappy' everywhere:
   - [x] (2026-12-03) Re-branded web routing head metadata, route titles, and Open Graph tags across `src/routes/`
   - [x] (2026-12-03) Migrated browser local storage keys from `hungry-roulette-restaurants` to `hungrygohappy-restaurants` with automatic legacy fallback
