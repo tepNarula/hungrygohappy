@@ -16,7 +16,8 @@ python-src/test/
 ├── test_resolver.py       # Unsigned 64-bit place ID wrapping and 60-character URL truncation
 ├── test_filter.py         # Case-insensitive location filtering and standardized location labeling
 ├── test_visits.py         # Rolling 3-calendar-month visit counts and legacy visit fallback
-└── test_sync.py           # 3-way sync planner, custom name preservation, and formula injection protection
+├── test_sync.py           # 3-way sync planner, custom name preservation, and formula injection protection
+└── test_compat.py         # Cross-version Flet helpers, group storage keys, and headless memory cache
 ```
 
 ---
@@ -25,7 +26,7 @@ python-src/test/
 
 All tests are built with Python's standard library **`unittest`** module and require no third-party test runners:
 
-### Run All 22 Tests
+### Run All 29 Tests
 ```bash
 cd python-src
 
@@ -44,11 +45,12 @@ python3 -m unittest test/test_resolver.py -v
 python3 -m unittest test/test_filter.py -v
 python3 -m unittest test/test_visits.py -v
 python3 -m unittest test/test_sync.py -v
+python3 -m unittest test/test_compat.py -v
 ```
 
 ---
 
-## 3. Test Suites & Coverage Breakdown (22 Tests Total)
+## 3. Test Suites & Coverage Breakdown (29 Tests Total)
 
 ### `test_models.py` — Schema Parity & Defensive Parsing (4 tests)
 - **Target**: `Restaurant` dataclass and `from_row()` factory constructor in `main.py`.
