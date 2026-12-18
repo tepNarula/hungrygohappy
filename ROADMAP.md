@@ -26,10 +26,6 @@
   - [ ] Tracked Lists dialog: reflect refresh in-place without requiring dialog close/reopen
   - [ ] Import Preview: show detected city/province/postal code/country chips alongside place names
   - [ ] Country inference: infer "Thailand" when postal code matches Bangkok pattern (`10xxx`) and country is absent
-- [ ] (2026-11-04) Review before adding UI polish:
-  - [ ] Responsive modal width scaling up to 90% of viewport width (`max-w-[90vw]`)
-  - [x] Stack "Add {N} Restaurants" button directly above "Cancel" button (implemented in `ImportPreview.tsx`)
-  - [ ] Multi-line word-wrapping for long restaurant titles
 - [ ] (2026-11-04) Dedicated sortable restaurant visit list:
   - [x] Dedicated sortable visit frequency and last-visit list component accessible from settings panel (`RestaurantVisitList.tsx`, preserving compact gear menu per architecture guidelines)
 
@@ -37,6 +33,10 @@
 
 ## Completed Features
 
+- [x] (2026-12-18) Review before adding UI polish:
+  - [x] Responsive review dialog scales to 90% of the viewport width while retaining a 90vh height limit.
+  - [x] Long place names wrap across multiple lines in an editable review field.
+  - [x] "Add {N}" remains stacked above "Cancel" in `ImportPreview.tsx`.
 - [x] (2026-12-16) Location metadata & place opening hours pipeline:
   - [x] Location filters use synced city, province, postal/ZIP code, and country metadata; older Google place URLs recover embedded feature IDs when the database field is empty.
   - [x] Google opening-hours lookup sends the expected Maps detail-request context and can resolve feature IDs from short links, canonical URLs, or Google place-page markup.

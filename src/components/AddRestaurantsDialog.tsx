@@ -92,7 +92,8 @@ export function AddRestaurantsDialog({
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) reset(); onOpenChange(o); }}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      {/* Keep the review dialog within the viewport while allowing the list to use more room. */}
+      <DialogContent className="max-h-[90vh] w-full max-w-[90vw] overflow-y-auto">
         <DialogHeader><DialogTitle>Add places</DialogTitle></DialogHeader>
         {connected ? (
           <div className="space-y-3">

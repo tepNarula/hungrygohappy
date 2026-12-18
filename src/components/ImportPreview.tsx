@@ -43,14 +43,17 @@ export function ImportPreview({
                 aria-label={`Include ${r.url}`}
               />
               <div className="min-w-0 flex-1">
-                <input
+                {/* A soft-wrapping textarea keeps long imported names visible and editable. */}
+                <textarea
                   value={r.name ?? ""}
                   placeholder={nameFromGmapsUrl(r.url) || "Unnamed place"}
+                  rows={2}
+                  wrap="soft"
                   onChange={(e) =>
                     onRowsChange(rows.map((x) => (x.key === r.key ? { ...x, name: e.target.value } : x)))
                   }
                   aria-label="Restaurant name"
-                  className="w-full rounded border border-transparent bg-transparent px-1 py-0.5 font-medium outline-none hover:border-input focus:border-input focus:bg-card"
+                  className="min-h-12 w-full min-w-0 resize-y rounded border border-transparent bg-transparent px-1 py-0.5 font-medium outline-none whitespace-pre-wrap break-words hover:border-input focus:border-input focus:bg-card"
                 />
                 <p className="truncate px-1 text-xs text-muted-foreground">
                     {truncateForDisplay(r.url) || "(empty)"}

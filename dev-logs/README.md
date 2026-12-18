@@ -64,6 +64,7 @@ dev-logs/
 | **2026-11-09** | `20261109-145400_ICT_prebuild_chatlog.md` | Prebuild | Pre-spin location filtering and result location labels. |
 | **2026-11-09** | `20261109-150100_ICT_prebuild_chatlog.md` | Prebuild | Location filter chip suggestions and opening status UI. |
 | **2026-11-10** | `20261110-164300_ICT_prebuild_chatlog.md` | Prebuild | Signed 64-bit Google place ID normalization and regression tests. |
+| **2026-12-18** | `20261218-125305_ICT_prebuild_chatlog.md` | Prebuild | Responsive Import Preview dialog width and wrapped editable place names. |
 
 ---
 
