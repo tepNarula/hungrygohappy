@@ -32,7 +32,7 @@ ___[Development Logs & Test Reports Documentation](./dev-logs/README.md)___
 ### Cross-Platform Companion (Android / Desktop / Web)
 - **Python 3.10+ / Flet (1.1.x & 0.x)** — Native Android release APK, desktop, and web companion client located under `/python-src/`
 - **Multi-Target Packaging** — Automated `Makefile` supporting Wheel (`.whl`), Debian (`.deb`), and Android APK builds
-- **Automated Regression Suite** — 28 standard-library unit tests across 6 suites under `/python-src/test/` with headless CI/CD stubs
+- **Automated Regression Suite** — 29 standard-library unit tests across 6 suites under `/python-src/test/` with headless CI/CD stubs
 
 ### Cloud Backend & Services
 - **Lovable Cloud (PostgreSQL)**:
@@ -45,7 +45,7 @@ ___[Development Logs & Test Reports Documentation](./dev-logs/README.md)___
   - Upstream place details, address parser, and shared-list resolver via server functions (`src/lib/gmaps-core.ts`)
 
 ### Testing & Development
-- **Vitest** (v4.1.10+) — Fast unit and integration test runner (28 automated tests across 8 suites)
+- **Vitest** (v4.1.10+) — Fast unit and integration test runner (44 automated tests across 9 suites)
 - **Testing Library** (`@testing-library/react` v16.0) — Component rendering and behavior tests
 - **Playwright** — Multi-device end-to-end browser automation
 - **Drizzle ORM & Kit** (`drizzle-kit`, `drizzle-orm`) — Migration management
