@@ -77,7 +77,7 @@ export function RestaurantVisitList({
           {heading("name", "Name")}
           {heading("lastVisit", "Last visit")}
           {heading("recentVisits", editing ? "Total visits" : "Visits · last 3 months")}
-          {editing && <th className="w-12" />}
+          {editing && <th className="w-full" />}
         </tr>
       </thead>
       <tbody>
