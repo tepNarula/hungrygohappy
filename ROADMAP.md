@@ -26,13 +26,14 @@
   - [ ] Tracked Lists dialog: reflect refresh in-place without requiring dialog close/reopen
   - [ ] Import Preview: show detected city/province/postal code/country chips alongside place names
   - [ ] Country inference: infer "Thailand" when postal code matches Bangkok pattern (`10xxx`) and country is absent
-- [ ] (2026-11-04) Dedicated sortable restaurant visit list:
-  - [x] Dedicated sortable visit frequency and last-visit list component accessible from settings panel (`RestaurantVisitList.tsx`, preserving compact gear menu per architecture guidelines)
 
 ---
 
 ## Completed Features
 
+- [x] (2026-12-21) Dedicated sortable restaurant visit list & full-width URL editing:
+  - [x] (2026-11-04) Dedicated sortable visit frequency and last-visit list component accessible from settings panel (`RestaurantVisitList.tsx`, preserving compact gear menu per architecture guidelines)
+  - [x] (2026-12-21) Extended full-width URL input row spanning all 4 columns (`colSpan={4}`) in edit mode to maximize horizontal space for inspecting and modifying long Google Maps URLs
 - [x] (2026-12-18) Review before adding UI polish:
   - [x] Responsive review dialog scales to 90% of the viewport width while retaining a 90vh height limit.
   - [x] Long place names wrap across multiple lines in an editable review field.
