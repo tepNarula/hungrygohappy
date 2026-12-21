@@ -8,7 +8,11 @@
 
 - [ ] (2026-11-03) [Critical] `gmaps_list_sources` deletion & access policy allows any client knowing the group code to read, update, or delete tracked list sources (`DELETE USING (true)`). A shared-list member can drop an entire list source.
 - [ ] (2026-11-03) [Critical] `restaurants` deletion & access policy allows any client knowing the group code to read, update, or delete restaurant records (`DELETE USING (true)`).
-- [ ] (2026-11-03) [Warning] Formula injection in shared-list downloads: user-supplied place names beginning with `=, +, -, @, \t, \r` can execute formulas if opened in spreadsheet software without sanitization. (Neutralized in CSV export & preview confirmation via `safeSpreadsheetText`; direct database edits remain a potential risk).
+- [ ] (2026-11-03) [Warning] Formula injection in shared-list downloads: user-supplied place names beginning with `=, +, -, @, \t, \r, \n` can execute arbitrary formulas or commands if opened in spreadsheet software. Neutralized in client-side CSV export and preview confirmation via `safeSpreadsheetText` (prepends `'`), but ongoing risk remains because client-side measures can be bypassed:
+  - **Direct API / Database Ingestion**: Open anonymous RLS policies allow anyone with the group code to write directly to the Supabase REST API, bypassing UI sanitization and storing raw formula payloads in PostgreSQL.
+  - **Lack of Storage-Layer Enforcement**: No PostgreSQL `CHECK` constraint or `BEFORE INSERT/UPDATE` trigger enforces sanitization at the database persistence layer.
+  - **Downstream Consumers**: Any external integration, automated scraper, or future client reading raw database rows without passing through `safeSpreadsheetText` will ingest weaponized cells.
+  - **Parser Discrepancies**: Certain third-party CSV parsers, ETL pipelines, or import wizards may strip the leading quote prefix (`'`) and interpret formulas.
 
 ---
 
