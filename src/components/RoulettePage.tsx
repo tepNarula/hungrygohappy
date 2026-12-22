@@ -370,6 +370,7 @@ function SettingsPanel({
       {/* Slide-out Sheet Container with dynamic 90vw scaling in 'All restaurants' view */}
       <div className={`relative flex h-full w-full flex-col bg-card shadow-2xl transition-[max-width] duration-300 ease-in-out ${showAll ? "max-w-[90vw]" : "max-w-md"}`}>
         <div className="flex items-center justify-between border-b px-6 py-4">
+          <div className="flex min-w-0 items-center gap-1">
             {showAll && (
               <Button
                 variant="ghost"
