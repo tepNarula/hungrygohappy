@@ -429,14 +429,18 @@ export function truncateForDisplay(text: string, max = 60): string {
 
 /** Keyless embeddable Google Maps URL for a restaurant. */
 export function embedUrlFor(r: Restaurant): string {
+  const name = displayName(r);
   const at = r.googleMapsUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-  const q = at ? `${at[1]},${at[2]}` : displayName(r);
-  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
-}
 
-function csvCell(v: string): string {
-  const safe = safeSpreadsheetText(v);
-  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  // 1. Prefer the restaurant's name, adding city context if available
+  if (name && name !== "Unnamed place") {
+    const query = r.city ? `${name}, ${r.city}` : name;
+    return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+  }
+
+  // 2. Fall back to raw coordinates only if no name could be resolved
+  const q = at ? `${at[1]},${at[2]}` : name;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
 }
 
 /** Export every restaurant attribute as CSV (visit_dates separated by "|"). */
