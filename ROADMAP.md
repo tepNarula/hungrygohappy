@@ -18,6 +18,10 @@
 
 ## Pending Fixes, Features, and Enhancements
 
+- [ ] (2026-12-22) Tracked Google Maps list refresh optimization with politeFetch fallback:
+  - [ ] Directly query Google entity list endpoint using stored `gmaps_list_id` as primary fast path, eliminating shortlink redirect hops and reducing HTTP 429 rate-limiting triggers
+  - [ ] Retain shortlink expansion and existing `politeFetch` retry mechanism as an automatic fallback when direct list query fails
+  - [ ] Short-circuit immediately on HTTP 429 responses to prevent compounding provider cooldown penalties
 - [ ] (2026-11-09) List share URL QR code display:
   - [ ] Display the list's full shareable URL as a scannable QR code on the Share dialog so users can quickly share the list in person with nearby smartphone users
 - [ ] (2026-11-05) Test suite inventory & test scripts directory structure:
