@@ -51,9 +51,15 @@ export function TrackedListsDialog({ open, onOpenChange, list, onSynced }: {
     return () => { cancelled = true; };
   }, [open, list]);
 
-  /** Refresh one source through the same dedupe/custom-name-safe planner as cron. */
+  /** Refresh one source through the direct fast-path planner with shortlink fallback. */
   const refreshSource = async (source: TrackedSource) => {
-    const result = await resolve({ data: { url: source.source_url } });
+    // Provide both listId (fast path) and source_url (fallback), avoiding redirect hops.
+    const result = await resolve({
+      data: {
+        listId: source.gmaps_list_id,
+        url: source.source_url,
+      },
+    });
     if (result.error) throw new Error(result.error);
     if (result.listId !== source.gmaps_list_id) throw new Error("This link no longer points to the tracked Google Maps list.");
     const rows = preparePreviewImport(buildPreviewRows(result.places, []));
