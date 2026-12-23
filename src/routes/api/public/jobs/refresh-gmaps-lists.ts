@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
-import { fetchGmapsList } from "@/lib/gmaps-core";
+import { fetchGmapsList, RateLimitedError } from "@/lib/gmaps-core";
 import { planGmapsSync } from "@/lib/gmaps-sync-plan";
 import { locationColumns, parseAddress } from "@/lib/restaurants";
 
@@ -55,6 +55,11 @@ export const Route = createFileRoute("/api/public/jobs/refresh-gmaps-lists")({
           } catch (e) {
             console.error("refresh list failed", src.gmaps_list_id, e);
             summary.push({ list: src.list_code, added: 0, renamed: 0, error: String(e) });
+            // If rate limited by Google, abort remaining sync queue to prevent extending provider cooldown
+            if (e instanceof RateLimitedError) {
+              summary.push({ list: src.list_code, added: 0, renamed: 0, error: "Aborted remaining sync queue due to upstream rate limiting" });
+              break;
+            }
           }
         }
         return Response.json({ success: true, summary });
