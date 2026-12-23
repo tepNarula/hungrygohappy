@@ -443,6 +443,11 @@ export function embedUrlFor(r: Restaurant): string {
   return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
 }
 
+function csvCell(v: string): string {
+  const safe = safeSpreadsheetText(v);
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+
 /** Export every restaurant attribute as CSV (visit_dates separated by "|"). */
 export function restaurantsToCsv(restaurants: Restaurant[]): string {
   const header = "google_maps_url,name,visits,last_visited_at,visit_dates";
