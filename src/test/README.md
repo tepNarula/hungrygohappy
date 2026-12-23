@@ -15,7 +15,7 @@ src/test/
 ├── app-routing.test.tsx          # Route tree definition and root routing verification
 ├── gmaps-place-id.test.ts        # Google 64-bit signed/unsigned place ID normalization
 ├── opening-hours.test.ts         # Google schedule parsing, closures, overnight hours, and status timing
-├── gmaps-retries.test.ts         # Google Maps HTTP 429 throttling & jittered backoff
+├── gmaps-retries.test.ts         # Google Maps HTTP 429 throttling, jittered backoff & direct list optimization
 ├── gmaps-sync-plan.test.ts       # 3-way sync planner and custom name preservation
 ├── location-filter.test.ts       # Location metadata extraction and pre-spin filtering
 ├── place-name.test.ts            # Plus Code formatting, URL decoding, and display truncation
@@ -32,7 +32,7 @@ src/test/
 Tests are executed with **Vitest**:
 
 ```bash
-# Run all 44 unit and integration tests across 9 test suites
+# Run all 47 unit and integration tests across 9 test suites
 bunx vitest run
 
 # Run tests in watch mode during active development
@@ -71,12 +71,15 @@ bunx vitest
 
 ---
 
-### `gmaps-retries.test.ts` — Upstream Throttling & HTTP 429 Resilience (3 tests)
-- **Target Module**: `src/lib/gmaps-core.ts` (`politeFetch`, `retryDelay`, `fetchGmapsList`)
+### `gmaps-retries.test.ts` — Upstream Throttling & Direct Refresh Optimization (6 tests)
+- **Target Modules**: `src/lib/gmaps-core.ts` (`politeFetch`, `retryDelay`, `fetchGmapsList`) and `src/lib/gmaps-resolver.functions.ts` (`resolveGmapsLink`)
 - **Design Intent**:
   - Simulates persistent HTTP 429 responses using fake timers; confirms the client performs exactly 4 retry attempts before throwing `RateLimitedError`.
   - Validates exponential backoff progression (`1000ms`, `2000ms`, `4000ms`) and respects `Retry-After` headers (capped at 10 seconds).
   - Confirms Google Maps browser context headers (`X-Maps-...`) and custom headers are preserved across outgoing requests.
+  - **Fast-Path Verification**: Verifies `resolveGmapsLink` uses `listId` directly to query `fetchGmapsList` without dispatching shortlink redirect requests to `maps.app.goo.gl`.
+  - **429 Short-Circuit**: Verifies an immediate abort when `fetchGmapsList` is rate-limited, returning `"Google Maps is busy right now..."` without attempting fallback hops.
+  - **Graceful Fallback**: Verifies that non-429 errors (e.g., stale or invalid list ID) automatically fall back to `expandShortlink` and recover the refreshed list ID.
 
 ---
 
