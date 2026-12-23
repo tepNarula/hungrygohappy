@@ -54,11 +54,12 @@ export const Route = createFileRoute("/api/public/jobs/refresh-gmaps-lists")({
             summary.push({ list: src.list_code, added: inserts.length, renamed });
           } catch (e) {
             console.error("refresh list failed", src.gmaps_list_id, e);
-            summary.push({ list: src.list_code, added: 0, renamed: 0, error: String(e) });
-            // If rate limited by Google, abort remaining sync queue to prevent extending provider cooldown
+            // Record a single summary entry per list; abort remaining queue on upstream 429.
             if (e instanceof RateLimitedError) {
               summary.push({ list: src.list_code, added: 0, renamed: 0, error: "Aborted remaining sync queue due to upstream rate limiting" });
               break;
+            } else {
+              summary.push({ list: src.list_code, added: 0, renamed: 0, error: String(e) });
             }
           }
         }
