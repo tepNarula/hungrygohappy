@@ -72,14 +72,14 @@ bunx vitest
 ---
 
 ### `gmaps-retries.test.ts` — Upstream Throttling & Direct Refresh Optimization (6 tests)
-- **Target Modules**: `src/lib/gmaps-core.ts` (`politeFetch`, `retryDelay`, `fetchGmapsList`) and `src/lib/gmaps-resolver.functions.ts` (`resolveGmapsLink`)
+- **Target Modules**: `src/lib/gmaps-core.ts` (`politeFetch`, `retryDelay`, `fetchGmapsList`) and `src/lib/gmaps-resolver.functions.ts` (`resolveGmapsData`)
 - **Design Intent**:
   - Simulates persistent HTTP 429 responses using fake timers; confirms the client performs exactly 4 retry attempts before throwing `RateLimitedError`.
   - Validates exponential backoff progression (`1000ms`, `2000ms`, `4000ms`) and respects `Retry-After` headers (capped at 10 seconds).
   - Confirms Google Maps browser context headers (`X-Maps-...`) and custom headers are preserved across outgoing requests.
-  - **Fast-Path Verification**: Verifies `resolveGmapsLink` uses `listId` directly to query `fetchGmapsList` without dispatching shortlink redirect requests to `maps.app.goo.gl`.
-  - **429 Short-Circuit**: Verifies an immediate abort when `fetchGmapsList` is rate-limited, returning `"Google Maps is busy right now..."` without attempting fallback hops.
-  - **Graceful Fallback**: Verifies that non-429 errors (e.g., stale or invalid list ID) automatically fall back to `expandShortlink` and recover the refreshed list ID.
+  - **Fast-Path Verification**: Exercises the extracted `resolveGmapsData` helper directly (bypassing TanStack Start's `AsyncLocalStorage` server wrapper) to verify `listId` queries `fetchGmapsList` without dispatching shortlink redirect requests to `maps.app.goo.gl`.
+  - **429 Short-Circuit**: Uses fake timers to verify an immediate abort when `fetchGmapsList` is rate-limited, returning `"Google Maps is busy right now..."` without attempting fallback hops.
+  - **Graceful Fallback**: Verifies that non-429 errors (e.g., stale or invalid list ID returning 404) automatically fall back to `expandShortlink` and recover the refreshed list ID.
 
 ---
 
