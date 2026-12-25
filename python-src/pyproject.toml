@@ -7,7 +7,7 @@ name = "hungrygohappy"
 version = "1.0.0"
 description = "HungryGoHappy Flet companion application for Android, Desktop, and Web"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [
     { name = "Prathep Narula", email = "prathep@gmail.com" }
